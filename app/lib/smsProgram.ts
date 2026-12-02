@@ -1,24 +1,22 @@
-// Single source of truth for the GH Trial SMS program.
-// Import these everywhere SMS program details are displayed (signup consent,
-// /sms-terms, /sms-compliance, Terms §SMS, Privacy §SMS) so the message
-// list, disclosures, and sample messages stay word-for-word identical.
+// Single source of truth for the Cover Keen SMS program.
+// Import these everywhere SMS program details are displayed (enroll consent,
+// /sms-terms, Terms §SMS, Privacy §SMS) so the wording stays identical.
 
-export const SMS_PROGRAM_NAME = 'GH Trial Account Alerts';
+export const SMS_PROGRAM_NAME = 'Cover Keen Account Notifications';
+
+/** Exact opt-in checkbox wording (CTA disclosure). */
+export const SMS_CTA_TEXT =
+  'Cover Keen Account Notifications: By checking this box, I agree to receive automated text messages from Cover Keen at the mobile number provided with enrollment confirmations, appointment reminders and policy renewal reminders. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to cancel. Consent is not a condition of enrollment or employment. Mobile information will not be shared with third parties or affiliates for marketing or promotional purposes.';
 
 /** Exact message type list — word for word everywhere. */
 export const SMS_MESSAGE_TYPES = [
-  'Enrollment and account confirmations',
-  'Verification codes',
-  'Account security and sign-in alerts',
-  'Automated reminders for dates and checklist items you add in your account',
-  'Service and account updates',
+  'Enrollment confirmations',
+  'Concierge appointment reminders',
+  'Policy renewal reminders for the policy you add to your account',
 ] as const;
 
 export const SMS_NOT_INCLUDED =
-  'Not included: marketing or promotional messages, and no legal advice by text.';
-
-export const SMS_PRIVACY_NOTE =
-  'For your privacy, GH Trial does not send details of your legal questions by text.';
+  'Not included: marketing or promotional messages, insurance offers or quotes.';
 
 /** Exact disclosure list — word for word everywhere. */
 export const SMS_DISCLOSURES = [
@@ -27,22 +25,27 @@ export const SMS_DISCLOSURES = [
   'Reply STOP to opt out',
   'Reply START to resubscribe',
   'Reply HELP for help',
-  'Opting in is optional and not a condition of enrollment or purchase.',
+  'Opting in is optional and not a condition of enrollment or employment.',
+  'Messages are sent only to employees of participating employers who enroll at coverkeen.com/enroll.',
   'No mobile information will be shared with or sold to third parties or affiliates for marketing or promotional purposes',
   'Text messaging originator opt-in data and consent will not be shared with any third parties',
 ] as const;
 
-/** Exact 4 sample messages — word for word everywhere. */
+/** Exact sample messages — word for word everywhere. */
 export const SMS_SAMPLE_MESSAGES = [
-  'GH Trial: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
-  'GH Trial: Your verification code is 123456. It expires in 10 minutes. Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
-  'GH Trial: Reminder: your lease renewal date is Nov 30. View your checklist at ghtrial.com. Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
-  "GH Trial: New sign-in to your account was detected. If this wasn't you, reset your password at ghtrial.com. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
+  'Cover Keen: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
+  "Cover Keen: You're enrolled in your employer's auto insurance concierge benefit. Manage your account: coverkeen.com/account Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
+  'Cover Keen: Reminder: your policy review with your concierge is tomorrow at 2:00 PM ET. Details: coverkeen.com/account Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
+  'Cover Keen: Your auto policy renews in 30 days. Review your coverage summary before then: coverkeen.com/account Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
 ] as const;
 
 /** Exact keyword auto-replies — word for word everywhere. */
 export const SMS_KEYWORD_RESPONSES = {
-  START: 'GH Trial: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
-  HELP: 'GH Trial: support@ghtrial.com for help. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.',
-  STOP: 'GH Trial: You have successfully been unsubscribed & will not receive any more messages from this number. Reply START to resubscribe',
+  START: 'Cover Keen: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
+  HELP: 'Cover Keen: contact@coverkeen.com for help. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.',
+  STOP: 'Cover Keen: You have successfully been unsubscribed & will not receive any more messages from this number. Reply START to resubscribe',
 } as const;
+
+/** Positioning statement — same wording on every page that describes the service. */
+export const POSITIONING =
+  "Cover Keen is a workplace auto insurance concierge. Employers offer it as a free benefit. Employees get one-on-one help understanding and managing their own car insurance: reviewing their policy, preparing for renewal, and knowing what to do after an accident. Cover Keen doesn't sell insurance, compare quotes or refer anyone to insurers. It works only with the policy the employee already has.";

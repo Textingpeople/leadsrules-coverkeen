@@ -1,7 +1,6 @@
 'use client';
 
 import { Suspense, useState } from 'react';
-import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 
 // Standalone phone verification page. Stores nothing. Requires ?destination=.
@@ -48,19 +47,20 @@ function VerifyContent() {
   return (
     <div className="w-full max-w-md">
       <div className="flex justify-center mb-8">
-        <Image src="/logo.png" alt="GH Trial" width={140} height={48} className="h-12 w-auto object-contain" priority />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo.svg" alt="Cover Keen" className="h-12 w-auto" />
       </div>
 
-      <div className="bg-white rounded-2xl p-8 border" style={{ borderColor: '#E8E4DF' }}>
+      <div className="bg-white rounded-2xl p-8 border" style={{ borderColor: '#E2E8F0' }}>
         {destination ? (
           <form onSubmit={handleSubmit} noValidate>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#E9632B' }}>Phone Verification</p>
-            <h1 className="text-3xl font-extrabold mb-2" style={{ color: '#1C2E5B' }}>Verify your phone number.</h1>
-            <p className="text-sm leading-relaxed mb-8" style={{ color: '#26334A' }}>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#0F8B8D' }}>Phone Verification</p>
+            <h1 className="text-3xl font-extrabold mb-2" style={{ color: '#0E2A47' }}>Verify your phone number.</h1>
+            <p className="text-sm leading-relaxed mb-8" style={{ color: '#334155' }}>
               Enter your mobile phone number to continue.
             </p>
 
-            <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#26334A' }}>
+            <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider mb-2" style={{ color: '#334155' }}>
               Mobile Phone *
             </label>
             <input
@@ -76,15 +76,15 @@ function VerifyContent() {
             <button
               type="submit" disabled={redirecting}
               className="w-full mt-6 py-3 text-white font-bold rounded-xl transition-opacity hover:opacity-90"
-              style={{ backgroundColor: redirecting ? '#9CA3AF' : '#E9632B', cursor: redirecting ? 'not-allowed' : 'pointer' }}
+              style={{ backgroundColor: redirecting ? '#9CA3AF' : '#0F8B8D', cursor: redirecting ? 'not-allowed' : 'pointer' }}
             >
               {redirecting ? 'Continuing…' : 'Continue →'}
             </button>
           </form>
         ) : (
           <div className="text-center py-4">
-            <h1 className="text-2xl font-extrabold mb-3" style={{ color: '#1C2E5B' }}>We couldn&apos;t load this page.</h1>
-            <p className="text-sm leading-relaxed" style={{ color: '#26334A' }}>
+            <h1 className="text-2xl font-extrabold mb-3" style={{ color: '#0E2A47' }}>We couldn&apos;t load this page.</h1>
+            <p className="text-sm leading-relaxed" style={{ color: '#334155' }}>
               This verification link is missing or has an invalid destination. Please return to where you started and try the link again.
             </p>
           </div>
@@ -96,7 +96,7 @@ function VerifyContent() {
 
 export default function VerifyPage() {
   return (
-    <main className="min-h-screen flex items-center justify-center px-6 py-12" style={{ backgroundColor: '#F8F5F1' }}>
+    <main className="min-h-screen flex items-center justify-center px-6 py-12" style={{ backgroundColor: '#EEF5F6' }}>
       <Suspense fallback={null}>
         <VerifyContent />
       </Suspense>

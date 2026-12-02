@@ -1,114 +1,80 @@
 'use client';
 
 import { useState } from 'react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { BUSINESS } from '../lib/business';
 
 export default function ContactPage() {
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [e.target.name]: e.target.value });
+  const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     setTimeout(() => { setSubmitting(false); setSubmitted(true); }, 1200);
   };
 
+  const input = 'block w-full px-4 py-3 rounded-xl text-sm border focus:outline-none';
+
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#FFFFFF' }}>
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <section className="py-12" style={{ backgroundColor: '#F5F7FA' }}>
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-extrabold mb-4" style={{ color: '#1F2937' }}>Contact Us</h1>
-          <p className="text-lg" style={{ color: '#6B7280' }}>We&apos;re here to help. Reach out with any questions, concerns, or feedback.</p>
+      <section className="py-14" style={{ backgroundColor: '#EEF5F6' }}>
+        <div className="max-w-5xl mx-auto px-6">
+          <h1 className="text-4xl font-extrabold mb-3">Contact Us</h1>
+          <p className="text-lg" style={{ color: '#475569' }}>Employers interested in offering Cover Keen, or employees with questions about their account — we&apos;re here to help.</p>
         </div>
       </section>
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <h2 className="text-2xl font-bold mb-6" style={{ color: '#1F2937' }}>Send Us a Message</h2>
-            {submitted ? (
-              <div className="rounded-xl p-8 text-center" style={{ backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}>
-                <div className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4" style={{ backgroundColor: '#DCFCE7' }}>
-                  <svg className="w-8 h-8" style={{ color: '#16A34A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold mb-2" style={{ color: '#1F2937' }}>Message Sent!</h3>
-                <p style={{ color: '#6B7280' }}>Thank you for reaching out. We&apos;ll get back to you within 1–2 business days.</p>
+      <section className="max-w-5xl mx-auto px-6 py-14 grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 className="text-2xl font-bold mb-6">Send us a message</h2>
+          {submitted ? (
+            <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: '#E0F2F1' }}>
+              <h3 className="text-xl font-bold mb-2">Message sent!</h3>
+              <p style={{ color: '#475569' }}>Thanks for reaching out. We&apos;ll get back to you within 1–2 business days.</p>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} className="space-y-5">
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium mb-1">Full name *</label>
+                <input id="name" name="name" required value={form.name} onChange={onChange} className={input} style={{ borderColor: '#CBD5E1' }} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2937' }}>Full Name *</label>
-                  <input type="text" name="name" required value={formData.name} onChange={handleChange} placeholder="Jane Smith" className="block w-full px-4 py-3 rounded-lg text-gray-900" style={{ border: '1px solid #E5E7EB' }} />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2937' }}>Email Address *</label>
-                  <input type="email" name="email" required value={formData.email} onChange={handleChange} placeholder="jane@example.com" className="block w-full px-4 py-3 rounded-lg text-gray-900" style={{ border: '1px solid #E5E7EB' }} />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2937' }}>Subject *</label>
-                  <select name="subject" required value={formData.subject} onChange={handleChange} className="block w-full px-4 py-3 rounded-lg text-gray-900" style={{ border: '1px solid #E5E7EB' }}>
-                    <option value="">Select a topic...</option>
-                     <option value="sales">Sales</option>
-                     <option value="support">Customer Support</option>
-                     <option value="general">General Inquiry</option>
-                   </select>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-1" style={{ color: '#1F2937' }}>Message *</label>
-                  <textarea name="message" required rows={5} value={formData.message} onChange={handleChange} placeholder="How can we help you?" className="block w-full px-4 py-3 rounded-lg text-gray-900" style={{ border: '1px solid #E5E7EB' }} />
-                </div>
-                <button type="submit" disabled={submitting} className="w-full py-3 px-6 rounded-lg text-white font-semibold transition-opacity" style={{ backgroundColor: submitting ? '#9CA3AF' : '#E8622A', cursor: submitting ? 'not-allowed' : 'pointer' }}>
-                  {submitting ? 'Sending...' : 'Send Message'}
-                </button>
-              </form>
-            )}
-          </div>
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-2xl font-bold mb-4" style={{ color: '#1F2937' }}>Contact Information</h2>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Email</h3>
-                  <a href={`mailto:${BUSINESS.email}`} className="text-base font-medium hover:underline" style={{ color: '#E8622A' }}>{BUSINESS.email}</a>
-                  <p className="text-sm mt-1" style={{ color: '#6B7280' }}>Response within 1–2 business days</p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Phone</h3>
-                  <a href={`tel:${BUSINESS.phoneE164}`} className="text-base font-medium hover:underline" style={{ color: '#E8622A' }}>{BUSINESS.phoneDisplay}</a>
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Mailing Address</h3>
-                  <p style={{ color: '#6B7280' }}>{BUSINESS.displayName}<br />{BUSINESS.address.line1}<br />{BUSINESS.address.line2}</p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>SMS Support</h3>
-                  <p className="text-sm" style={{ color: '#6B7280' }}>Reply <strong>STOP</strong> to opt out. Reply <strong>HELP</strong> for assistance. Message and data rates may apply.</p>
-                </div>
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium mb-1">Email *</label>
+                <input id="email" name="email" type="email" required value={form.email} onChange={onChange} className={input} style={{ borderColor: '#CBD5E1' }} />
+              </div>
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium mb-1">Message *</label>
+                <textarea id="message" name="message" required rows={5} value={form.message} onChange={onChange} className={input} style={{ borderColor: '#CBD5E1' }} />
+              </div>
+              <button type="submit" disabled={submitting} className="w-full py-3 rounded-xl text-white font-semibold" style={{ backgroundColor: submitting ? '#94A3B8' : '#0F8B8D' }}>
+                {submitting ? 'Sending…' : 'Send Message'}
+              </button>
+            </form>
+          )}
+        </div>
+        <div className="space-y-6">
+          <h2 className="text-2xl font-bold mb-6">Get in touch</h2>
+          {[
+            { icon: Mail, label: 'Email', value: BUSINESS.email, href: `mailto:${BUSINESS.email}` },
+            { icon: Phone, label: 'Phone', value: BUSINESS.phoneDisplay, href: `tel:${BUSINESS.phoneE164}` },
+            { icon: MapPin, label: 'Address', value: `${BUSINESS.address.line1}, ${BUSINESS.address.line2}` },
+          ].map((c) => (
+            <div key={c.label} className="flex gap-4">
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#E0F2F1' }}>
+                <c.icon className="w-5 h-5" style={{ color: '#0F8B8D' }} />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: '#64748B' }}>{c.label}</p>
+                {c.href ? <a href={c.href} className="font-medium" style={{ color: '#0E2A47' }}>{c.value}</a> : <p className="font-medium" style={{ color: '#0E2A47' }}>{c.value}</p>}
               </div>
             </div>
-            <div>
-              <h2 className="text-2xl font-bold mb-4" style={{ color: '#1F2937' }}>FAQ</h2>
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-sm font-semibold mb-1" style={{ color: '#1F2937' }}>How do I opt out of SMS?</h3>
-                  <p className="text-sm" style={{ color: '#6B7280' }}>Reply <strong>STOP</strong> to any message. You&apos;ll be removed immediately.</p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold mb-1" style={{ color: '#1F2937' }}>Will my info be shared?</h3>
-                  <p className="text-sm" style={{ color: '#6B7280' }}>No. We do not sell or share your mobile number with third parties for marketing. See our <a href="/privacy" className="font-medium hover:underline" style={{ color: '#E8622A' }}>Privacy Policy</a> and <a href="/sms-terms" className="font-medium hover:underline" style={{ color: '#E8622A' }}>SMS Terms</a>.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
+          <p className="text-sm pt-4" style={{ color: '#64748B' }}>{BUSINESS.legalName} d/b/a {BUSINESS.displayName}</p>
         </div>
       </section>
       <Footer />

@@ -1,22 +1,23 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
 @import "tailwindcss";
 
 :root {
-  --navy: #1C2E5B;
-  --orange: #E9632B;
-  --ivory: #F8F5F1;
-  --sage: #DCE8E2;
-  --slate: #26334A;
+  --ink: #0E2A47;     /* deep navy */
+  --teal: #0F8B8D;    /* primary accent */
+  --amber: #F4A259;   /* highlight */
+  --mist: #EEF5F6;    /* light section bg */
+  --slate: #334155;
   --white: #FFFFFF;
 }
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: var(--ivory);
+  background-color: var(--white);
   color: var(--slate);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Manrope', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
 }

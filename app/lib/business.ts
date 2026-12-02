@@ -2,22 +2,24 @@
 // Use these EVERYWHERE business name/address/phone/email/website are displayed
 // so the site stays consistent across pages.
 //
-// TODO (legal/compliance): The legalName below must match the exact entity
-// name registered in the SMS/TCR brand registration.
+// TODO (compliance): legalName and address must match the IRS EIN letter and
+// the short code brand registration exactly.
 
 export const BUSINESS = {
-  /** Exact legal entity name — TODO: confirm against TCR brand registration. */
-  legalName: 'GH Trial LLC',
-  /** Public-facing / marketing name. */
-  displayName: 'GH Trial',
+  /** Exact legal entity name. */
+  legalName: 'METRICLINK LABS LLC',
+  /** Public-facing / marketing name (DBA). Always "Cover Keen", two words. */
+  displayName: 'Cover Keen',
   address: {
-    line1: '838 Walker Rd Ste 21-2',
-    line2: 'Dover, DE 19904-2751',
+    line1: '8 The Green, Ste A',
+    line2: 'Dover, DE 19901',
   },
   /** Support phone number (display format). */
-  phoneDisplay: '(302) 600-2347',
+  phoneDisplay: '(877) 635-0601',
   /** Support phone number (E.164, used for tel: links). */
-  phoneE164: '+13026002347',
-  email: 'support@ghtrial.com',
-  website: 'ghtrial.com',
+  phoneE164: '+18776350601',
+  email: 'contact@coverkeen.com',
+  website: 'coverkeen.com',
 } as const;
+
+export const ENTITY_STATEMENT = `${BUSINESS.displayName} is a service of ${BUSINESS.legalName}.`;
