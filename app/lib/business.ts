@@ -18,7 +18,7 @@ export const BUSINESS = {
   phoneDisplay: '(877) 635-0601',
   /** Support phone number (E.164, used for tel: links). */
   phoneE164: '+18776350601',
-  email: 'contact@coverkeen.com',
+  email: 'support@coverkeen.com',
   website: 'coverkeen.com',
 } as const;
 

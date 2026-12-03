@@ -42,7 +42,7 @@ export const SMS_SAMPLE_MESSAGES = [
 /** Exact keyword auto-replies — word for word everywhere. */
 export const SMS_KEYWORD_RESPONSES = {
   START: 'Cover Keen: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
-  HELP: 'Cover Keen: contact@coverkeen.com for help. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.',
+  HELP: 'Cover Keen: support@coverkeen.com for help. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.',
   STOP: 'Cover Keen: You have successfully been unsubscribed & will not receive any more messages from this number. Reply START to resubscribe',
 } as const;
 
